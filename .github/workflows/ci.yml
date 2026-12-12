@@ -1,0 +1,43 @@
+
+name: AI-TrustGuard CI
+
+# Déclencher automatiquement la CI
+# à chaque push ou pull request
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # 1. Récupérer le code source
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Installer Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      # 3. Installer les dépendances
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4. Exécuter les tests unitaires
+      - name: Run tests
+        run: |
+          pytest -v
+
+      # 5. Vérifier la construction Docker
+      - name: Build Docker image
+        run: |
+          docker build -t ai-trustguard:latest .

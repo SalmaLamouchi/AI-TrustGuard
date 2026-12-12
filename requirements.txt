@@ -1,0 +1,34 @@
+
+# Data processing
+numpy
+pandas
+scipy
+
+# Machine Learning
+scikit-learn
+joblib
+
+# MLOps - Experiment tracking
+mlflow
+
+# Backend - REST API
+fastapi
+uvicorn[standard]
+pydantic
+
+# Monitoring - Data Drift
+evidently
+
+# Dashboard
+streamlit
+plotly
+
+# Explainable AI
+shap
+
+# Testing
+pytest
+httpx
+
+# Utilities
+python-dotenv

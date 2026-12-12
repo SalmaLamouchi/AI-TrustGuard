@@ -1,0 +1,36 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.streamlit/secrets.toml
+
+# Data
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed datasets
+# Large datasets should be downloaded locally or stored externally.
+data/processed/*.csv
+
+# ML models
+models/*.pkl
+models/*.joblib
+
+# MLflow
+mlruns/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
