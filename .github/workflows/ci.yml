@@ -1,4 +1,3 @@
-
 name: AI-TrustGuard CI
 
 # Déclencher automatiquement la CI
@@ -35,7 +34,7 @@ jobs:
       # 4. Exécuter les tests unitaires
       - name: Run tests
         run: |
-          pytest -v
+          python -m pytest tests -v
 
       # 5. Vérifier la construction Docker
       - name: Build Docker image
